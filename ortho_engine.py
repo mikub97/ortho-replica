@@ -102,7 +102,9 @@ class OrthoEngine:
         ball_start: Optional[Tuple[int, int]] = None,
         goal: Optional[Tuple[int, int]] = None,
         ball_speed: int = BALL_SPEED,
+        game_id: str = "",
     ):
+        self.game_id = game_id
         self.ball_speed = ball_speed
 
         # Merge reward config with defaults
@@ -366,6 +368,7 @@ class OrthoEngine:
         seg     = self.path_segments[seg_idx]
         seg_end_x, seg_end_y = seg["end"]
         return {
+            "game_id":           self.game_id,
             "ball_x":            self.ball_x,
             "ball_y":            self.ball_y,
             "path_center_x":     pcx,

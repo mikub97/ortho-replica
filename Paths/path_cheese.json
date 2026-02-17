@@ -1,0 +1,21 @@
+{
+  "id": "path_cheese",
+  "description": "Winding cheese-like path with many turns, bottom-left to top-right",
+  "ball_start": [100, 1050],
+  "goal": [1100, 100],
+  "path": [
+    {"start": [100, 1050], "end": [100, 800], "dir": "vertical"},
+    {"start": [100, 800], "end": [400, 800], "dir": "horizontal"},
+    {"start": [400, 800], "end": [400, 600], "dir": "vertical"},
+    {"start": [400, 600], "end": [200, 600], "dir": "horizontal"},
+    {"start": [200, 600], "end": [200, 400], "dir": "vertical"},
+    {"start": [200, 400], "end": [600, 400], "dir": "horizontal"},
+    {"start": [600, 400], "end": [600, 650], "dir": "vertical"},
+    {"start": [600, 650], "end": [900, 650], "dir": "horizontal"},
+    {"start": [900, 650], "end": [900, 350], "dir": "vertical"},
+    {"start": [900, 350], "end": [700, 350], "dir": "horizontal"},
+    {"start": [700, 350], "end": [700, 150], "dir": "vertical"},
+    {"start": [700, 150], "end": [1100, 150], "dir": "horizontal"},
+    {"start": [1100, 150], "end": [1100, 100], "dir": "vertical"}
+  ]
+}

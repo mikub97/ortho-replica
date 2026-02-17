@@ -1,0 +1,27 @@
+{
+  "id": "path_maze",
+  "description": "Complex maze with many dead-end-like turns, bottom-left to top-right",
+  "ball_start": [100, 1050],
+  "goal": [1100, 100],
+  "path": [
+    {"start": [100, 1050], "end": [100, 850], "dir": "vertical"},
+    {"start": [100, 850], "end": [350, 850], "dir": "horizontal"},
+    {"start": [350, 850], "end": [350, 650], "dir": "vertical"},
+    {"start": [350, 650], "end": [150, 650], "dir": "horizontal"},
+    {"start": [150, 650], "end": [150, 500], "dir": "vertical"},
+    {"start": [150, 500], "end": [450, 500], "dir": "horizontal"},
+    {"start": [450, 500], "end": [450, 700], "dir": "vertical"},
+    {"start": [450, 700], "end": [650, 700], "dir": "horizontal"},
+    {"start": [650, 700], "end": [650, 450], "dir": "vertical"},
+    {"start": [650, 450], "end": [500, 450], "dir": "horizontal"},
+    {"start": [500, 450], "end": [500, 300], "dir": "vertical"},
+    {"start": [500, 300], "end": [800, 300], "dir": "horizontal"},
+    {"start": [800, 300], "end": [800, 550], "dir": "vertical"},
+    {"start": [800, 550], "end": [950, 550], "dir": "horizontal"},
+    {"start": [950, 550], "end": [950, 250], "dir": "vertical"},
+    {"start": [950, 250], "end": [700, 250], "dir": "horizontal"},
+    {"start": [700, 250], "end": [700, 150], "dir": "vertical"},
+    {"start": [700, 150], "end": [1100, 150], "dir": "horizontal"},
+    {"start": [1100, 150], "end": [1100, 100], "dir": "vertical"}
+  ]
+}

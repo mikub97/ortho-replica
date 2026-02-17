@@ -1,42 +1,61 @@
 {
-  "reward_config": {
-    "REWARD_GOAL": 100,
-    "REWARD_FAIL": -50,
-    "REWARD_ON_PATH": 1,
-    "REWARD_CENTER": 1,
-    "REWARD_COORD": 1,
-    "EXPLORATION_BONUS": 10,
-    "REVISIT_PENALTY": -3,
-    "PROGRESS_REWARD": 2
-  },
+  "paths_dir": "paths",
   "games": [
     {
-      "id": "game_1",
-      "path": [
-        {"start": [100, 600], "end": [400, 600], "dir": "horizontal"},
-        {"start": [400, 600], "end": [400, 800], "dir": "vertical"},
-        {"start": [400, 800], "end": [700, 800], "dir": "horizontal"},
-        {"start": [700, 800], "end": [700, 400], "dir": "vertical"},
-        {"start": [700, 400], "end": [1100, 400], "dir": "horizontal"}
-      ],
-      "ball_start": [100, 600],
-      "goal": [1100, 400],
-      "agent_x": {"type": "qlearning", "pkl": "game1_agent_x.pkl"},
-      "agent_y": {"type": "qlearning", "pkl": "game1_agent_y.pkl"}
+      "path": "path1_spiral",
+      "agent_x": {
+        "type": "qlearning",
+        "pkl": "learnt/path1_agent_x.pkl"
+      },
+      "agent_y": {
+        "type": "qlearning",
+        "pkl": "learnt/path1_agent_y.pkl"
+      }
     },
     {
-      "id": "game_2",
-      "path": [
-        {"start": [100, 600], "end": [400, 600], "dir": "horizontal"},
-        {"start": [400, 600], "end": [400, 800], "dir": "vertical"},
-        {"start": [400, 800], "end": [700, 800], "dir": "horizontal"},
-        {"start": [700, 800], "end": [700, 400], "dir": "vertical"},
-        {"start": [700, 400], "end": [1100, 400], "dir": "horizontal"}
-      ],
-      "ball_start": [100, 600],
-      "goal": [1100, 400],
-      "agent_x": {"type": "qlearning", "pkl": "game2_agent_x.pkl"},
-      "agent_y": {"type": "greedy"}
+      "path": "path2_s_curve",
+      "agent_x": {"type": "qlearning", "pkl": "learnt/path2_agent_x.pkl"},
+      "agent_y": {"type": "qlearning", "pkl": "learnt/path2_agent_y.pkl"}
+    },
+    {
+      "path": "path3_angular",
+      "agent_x": {"type": "qlearning", "pkl": "learnt/path3_agent_x.pkl"},
+      "agent_y": {"type": "qlearning", "pkl": "learnt/path3_agent_y.pkl"}
+    },
+    {
+      "path": "path4_ladder",
+      "agent_x": {"type": "qlearning", "pkl": "learnt/path4_agent_x.pkl"},
+      "agent_y": {"type": "qlearning", "pkl": "learnt/path4_agent_y.pkl"}
+    },
+    {
+      "path": "path5_zigzag",
+      "agent_x": {"type": "qlearning", "pkl": "learnt/path5_agent_x.pkl"},
+      "agent_y": {"type": "qlearning", "pkl": "learnt/path5_agent_y.pkl"}
+    },
+    {
+      "path": "path6_d_shape",
+      "agent_x": {"type": "qlearning", "pkl": "learnt/path6_agent_x.pkl"},
+      "agent_y": {"type": "qlearning", "pkl": "learnt/path6_agent_y.pkl"}
+    },
+    {
+      "path": "path7_gentle_s",
+      "agent_x": {"type": "qlearning", "pkl": "learnt/path7_agent_x.pkl"},
+      "agent_y": {"type": "qlearning", "pkl": "learnt/path7_agent_y.pkl"}
+    },
+    {
+      "path": "path8_wide_staircase",
+      "agent_x": {"type": "qlearning", "pkl": "learnt/path8_agent_x.pkl"},
+      "agent_y": {"type": "qlearning", "pkl": "learnt/path8_agent_y.pkl"}
+    },
+    {
+      "path": "path_cheese",
+      "agent_x": {"type": "qlearning", "pkl": "learnt/cheese_agent_x.pkl"},
+      "agent_y": {"type": "qlearning", "pkl": "learnt/cheese_agent_y.pkl"}
+    },
+    {
+      "path": "path_maze",
+      "agent_x": {"type": "qlearning", "pkl": "learnt/maze_agent_x.pkl"},
+      "agent_y": {"type": "qlearning", "pkl": "learnt/maze_agent_y.pkl"}
     }
   ]
 }

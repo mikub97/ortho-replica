@@ -1,0 +1,15 @@
+{
+  "id": "path8_wide_staircase",
+  "description": "Wide staircase from bottom-left to top-right",
+  "ball_start": [100, 1050],
+  "goal": [1100, 100],
+  "path": [
+    {"start": [100, 1050], "end": [100, 750], "dir": "vertical"},
+    {"start": [100, 750], "end": [500, 750], "dir": "horizontal"},
+    {"start": [500, 750], "end": [500, 500], "dir": "vertical"},
+    {"start": [500, 500], "end": [850, 500], "dir": "horizontal"},
+    {"start": [850, 500], "end": [850, 250], "dir": "vertical"},
+    {"start": [850, 250], "end": [1100, 250], "dir": "horizontal"},
+    {"start": [1100, 250], "end": [1100, 100], "dir": "vertical"}
+  ]
+}

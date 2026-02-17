@@ -1,0 +1,17 @@
+{
+  "id": "path3_angular",
+  "description": "Angular zigzag from bottom-left to top-right",
+  "ball_start": [100, 1050],
+  "goal": [1100, 100],
+  "path": [
+    {"start": [100, 1050], "end": [100, 700], "dir": "vertical"},
+    {"start": [100, 700], "end": [350, 700], "dir": "horizontal"},
+    {"start": [350, 700], "end": [350, 400], "dir": "vertical"},
+    {"start": [350, 400], "end": [600, 400], "dir": "horizontal"},
+    {"start": [600, 400], "end": [600, 800], "dir": "vertical"},
+    {"start": [600, 800], "end": [850, 800], "dir": "horizontal"},
+    {"start": [850, 800], "end": [850, 200], "dir": "vertical"},
+    {"start": [850, 200], "end": [1100, 200], "dir": "horizontal"},
+    {"start": [1100, 200], "end": [1100, 100], "dir": "vertical"}
+  ]
+}

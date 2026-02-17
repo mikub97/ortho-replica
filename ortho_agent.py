@@ -251,6 +251,9 @@ class QLearningAgent(BaseAgent):
     def save(self) -> None:
         if not self.pkl_path:
             return
+        parent = os.path.dirname(self.pkl_path)
+        if parent:
+            os.makedirs(parent, exist_ok=True)
         with open(self.pkl_path, "wb") as f:
             pickle.dump(dict(self.q), f)
 

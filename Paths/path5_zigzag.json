@@ -1,0 +1,17 @@
+{
+  "id": "path5_zigzag",
+  "description": "Tight zigzag from bottom-left to top-right",
+  "ball_start": [150, 1000],
+  "goal": [1100, 100],
+  "path": [
+    {"start": [150, 1000], "end": [150, 750], "dir": "vertical"},
+    {"start": [150, 750], "end": [600, 750], "dir": "horizontal"},
+    {"start": [600, 750], "end": [600, 550], "dir": "vertical"},
+    {"start": [600, 550], "end": [200, 550], "dir": "horizontal"},
+    {"start": [200, 550], "end": [200, 350], "dir": "vertical"},
+    {"start": [200, 350], "end": [800, 350], "dir": "horizontal"},
+    {"start": [800, 350], "end": [800, 200], "dir": "vertical"},
+    {"start": [800, 200], "end": [1100, 200], "dir": "horizontal"},
+    {"start": [1100, 200], "end": [1100, 100], "dir": "vertical"}
+  ]
+}

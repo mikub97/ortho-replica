@@ -1,0 +1,16 @@
+{
+  "id": "path2_s_curve",
+  "description": "S-curve from bottom-left to top-right",
+  "ball_start": [100, 1000],
+  "goal": [1050, 150],
+  "path": [
+    {"start": [100, 1000], "end": [100, 700], "dir": "vertical"},
+    {"start": [100, 700], "end": [500, 700], "dir": "horizontal"},
+    {"start": [500, 700], "end": [500, 500], "dir": "vertical"},
+    {"start": [500, 500], "end": [200, 500], "dir": "horizontal"},
+    {"start": [200, 500], "end": [200, 300], "dir": "vertical"},
+    {"start": [200, 300], "end": [700, 300], "dir": "horizontal"},
+    {"start": [700, 300], "end": [700, 150], "dir": "vertical"},
+    {"start": [700, 150], "end": [1050, 150], "dir": "horizontal"}
+  ]
+}

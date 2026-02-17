@@ -1,0 +1,18 @@
+{
+  "id": "path1_spiral",
+  "description": "Spiral inward from bottom-left to center",
+  "ball_start": [100, 1050],
+  "goal": [650, 500],
+  "path": [
+    {"start": [100, 1050], "end": [1100, 1050], "dir": "horizontal"},
+    {"start": [1100, 1050], "end": [1100, 150], "dir": "vertical"},
+    {"start": [1100, 150], "end": [200, 150], "dir": "horizontal"},
+    {"start": [200, 150], "end": [200, 900], "dir": "vertical"},
+    {"start": [200, 900], "end": [900, 900], "dir": "horizontal"},
+    {"start": [900, 900], "end": [900, 300], "dir": "vertical"},
+    {"start": [900, 300], "end": [400, 300], "dir": "horizontal"},
+    {"start": [400, 300], "end": [400, 700], "dir": "vertical"},
+    {"start": [400, 700], "end": [650, 700], "dir": "horizontal"},
+    {"start": [650, 700], "end": [650, 500], "dir": "vertical"}
+  ]
+}

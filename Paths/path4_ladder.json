@@ -1,0 +1,17 @@
+{
+  "id": "path4_ladder",
+  "description": "Diagonal staircase from bottom-left to top-right",
+  "ball_start": [100, 1050],
+  "goal": [1100, 100],
+  "path": [
+    {"start": [100, 1050], "end": [100, 800], "dir": "vertical"},
+    {"start": [100, 800], "end": [400, 800], "dir": "horizontal"},
+    {"start": [400, 800], "end": [400, 600], "dir": "vertical"},
+    {"start": [400, 600], "end": [700, 600], "dir": "horizontal"},
+    {"start": [700, 600], "end": [700, 400], "dir": "vertical"},
+    {"start": [700, 400], "end": [1000, 400], "dir": "horizontal"},
+    {"start": [1000, 400], "end": [1000, 200], "dir": "vertical"},
+    {"start": [1000, 200], "end": [1100, 200], "dir": "horizontal"},
+    {"start": [1100, 200], "end": [1100, 100], "dir": "vertical"}
+  ]
+}

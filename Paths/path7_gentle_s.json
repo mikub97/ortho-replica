@@ -1,0 +1,16 @@
+{
+  "id": "path7_gentle_s",
+  "description": "Gentle S-curve from bottom-left to top-right",
+  "ball_start": [100, 950],
+  "goal": [1050, 100],
+  "path": [
+    {"start": [100, 950], "end": [100, 650], "dir": "vertical"},
+    {"start": [100, 650], "end": [500, 650], "dir": "horizontal"},
+    {"start": [500, 650], "end": [500, 450], "dir": "vertical"},
+    {"start": [500, 450], "end": [300, 450], "dir": "horizontal"},
+    {"start": [300, 450], "end": [300, 250], "dir": "vertical"},
+    {"start": [300, 250], "end": [900, 250], "dir": "horizontal"},
+    {"start": [900, 250], "end": [900, 100], "dir": "vertical"},
+    {"start": [900, 100], "end": [1050, 100], "dir": "horizontal"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "path6_d_shape",
+  "description": "D-shape loop from top-left around to bottom-left",
+  "ball_start": [100, 100],
+  "goal": [100, 1050],
+  "path": [
+    {"start": [100, 100], "end": [900, 100], "dir": "horizontal"},
+    {"start": [900, 100], "end": [900, 600], "dir": "vertical"},
+    {"start": [900, 600], "end": [1050, 600], "dir": "horizontal"},
+    {"start": [1050, 600], "end": [1050, 1050], "dir": "vertical"},
+    {"start": [1050, 1050], "end": [100, 1050], "dir": "horizontal"}
+  ]
+}
