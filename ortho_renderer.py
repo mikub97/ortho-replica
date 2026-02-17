@@ -174,13 +174,12 @@ class OrthoRenderer:
         tile_rect = pygame.Rect(ox, oy, CELL_SIZE, CELL_SIZE)
         pygame.draw.rect(self._screen, BACKGROUND_COLOR, tile_rect)
 
-        # Extract path segments from state's goal_pos heuristic.
-        # The engine stores the full path in its own attributes but states
-        # only export the current segment and goal.  We regenerate the
-        # standard maze for rendering (cheap; it's just 5 segments).
+        # Use path segments from state (added in _build_state) so custom
+        # game paths are rendered correctly.  Fall back to _simple_maze()
+        # if an older state dict without "path_segments" is passed in.
         from ortho_engine import _simple_maze, Direction as Dir
 
-        segments = _simple_maze()
+        segments = state.get("path_segments") or _simple_maze()
         goal_pos = state.get("goal_pos", (1100, 400))
         bx       = state.get("ball_x", 100)
         by       = state.get("ball_y", 600)

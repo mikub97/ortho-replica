@@ -119,6 +119,49 @@ class BaseAgent(ABC):
             "episode_reward": self.episode_reward,
         }
 
+    # ── Factory ───────────────────────────────────────────────────────────────
+
+    @classmethod
+    def from_config(cls, cfg: Dict[str, Any], axis: str) -> "BaseAgent":
+        """
+        Create the right agent sub-class from a games_config agent dict.
+
+        Parameters
+        ----------
+        cfg  : Agent config dict, e.g.
+               ``{"type": "qlearning", "pkl": "game1_agent_x.pkl"}``
+               ``{"type": "greedy"}``
+               ``{"type": "random"}``
+               ``{"type": "human"}``
+        axis : ``'x'`` or ``'y'``
+
+        Returns
+        -------
+        A concrete :class:`BaseAgent` instance.
+        """
+        agent_type = cfg.get("type", "random").lower()
+        pkl_path   = cfg.get("pkl", None)
+
+        if agent_type == "qlearning":
+            name = f"QL-{axis.upper()}"
+            if pkl_path:
+                name = f"QL-{axis.upper()}({pkl_path})"
+            return QLearningAgent(name=name, axis=axis, pkl_path=pkl_path)
+
+        if agent_type == "greedy":
+            return GreedyAgent(name=f"Greedy-{axis.upper()}", axis=axis)
+
+        if agent_type == "random":
+            return RandomAgent(name=f"Random-{axis.upper()}", axis=axis)
+
+        if agent_type == "human":
+            return HumanAgent(name=f"Human-{axis.upper()}", axis=axis)
+
+        raise ValueError(
+            f"Unknown agent type {agent_type!r}. "
+            "Expected one of: 'qlearning', 'greedy', 'random', 'human'."
+        )
+
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}(name={self.name!r}, axis={self.axis!r})"
 

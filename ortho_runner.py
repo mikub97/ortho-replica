@@ -26,6 +26,7 @@ print(df.tail())
 """
 
 import copy
+import json
 import time
 from typing import Any, Dict, List, Optional
 
@@ -237,6 +238,90 @@ class GameRunner:
         return pd.DataFrame(records) if records else pd.DataFrame()
 
     # ── Convenience class methods ─────────────────────────────────────────────
+
+    @classmethod
+    def from_config(
+        cls,
+        config_path: str,
+        render:     bool = False,
+        fps:        int  = 60,
+        save_every: int  = 50,
+    ) -> "GameRunner":
+        """
+        Build a :class:`GameRunner` from a ``games_config.json`` file.
+
+        The config file must contain a ``"games"`` list (each entry describes
+        one game) and an optional ``"reward_config"`` dict.
+
+        Each game entry should have the keys:
+
+        ``"path"``
+            List of segment dicts with ``"start"``, ``"end"``, and ``"dir"``
+            (string ``"horizontal"`` or ``"vertical"``).
+        ``"ball_start"`` *(optional)*
+            ``[x, y]`` override for the ball's initial position.
+        ``"goal"`` *(optional)*
+            ``[x, y]`` override for the goal position.
+        ``"agent_x"``
+            Agent config dict: ``{"type": "qlearning", "pkl": "..."}`` etc.
+        ``"agent_y"``
+            Same format as ``agent_x``.
+
+        Returns
+        -------
+        A :class:`GameRunner` instance whose :meth:`run` expects a single
+        ``n_episodes`` argument.  Only the *first* game entry is used to
+        configure the shared agents; all game instances share those same
+        agent objects (ensemble training).
+
+        .. note::
+            If the config contains multiple game entries with *different* agent
+            configs, only the first entry's agents are used.  To run truly
+            independent per-game agents, call :meth:`from_config` once per
+            game entry.
+        """
+        with open(config_path) as fh:
+            data = json.load(fh)
+
+        reward_config: Optional[Dict[str, float]] = data.get("reward_config")
+        games: List[Dict[str, Any]] = data.get("games", [])
+
+        if not games:
+            raise ValueError(f"No 'games' entries found in {config_path!r}")
+
+        # Build engines (one per game entry)
+        engines: List[OrthoEngine] = []
+        for game_cfg in games:
+            path_segs  = game_cfg.get("path")
+            ball_start = game_cfg.get("ball_start")
+            goal       = game_cfg.get("goal")
+            engine = OrthoEngine(
+                reward_config=reward_config,
+                path_segments=path_segs,
+                ball_start=ball_start,
+                goal=goal,
+            )
+            engines.append(engine)
+
+        # Build shared agents from the first game entry
+        # (all engine instances share the same Q-tables → ensemble training)
+        first_game = games[0]
+        from ortho_agent import BaseAgent as _BA
+        agent_x = _BA.from_config(first_game.get("agent_x", {"type": "random"}), axis="x")
+        agent_y = _BA.from_config(first_game.get("agent_y", {"type": "random"}), axis="y")
+
+        runner = cls(
+            agent_x=agent_x,
+            agent_y=agent_y,
+            n_games=len(engines),
+            render=render,
+            reward_config=reward_config,
+            fps=fps,
+            save_every=save_every,
+        )
+        # Replace default engines with the properly configured ones
+        runner.engines = engines
+        return runner
 
     @classmethod
     def headless(

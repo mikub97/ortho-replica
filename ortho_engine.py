@@ -48,6 +48,35 @@ def _simple_maze():
     ]
 
 
+def _normalize_segments(segments) -> list:
+    """
+    Normalise a list of path-segment dicts so each ``"dir"`` value is a
+    :class:`Direction` enum member.
+
+    Accepts either ``Direction`` enum values *or* the strings
+    ``"horizontal"`` / ``"vertical"`` (case-insensitive).  Tuples/lists are
+    also accepted for ``"start"`` and ``"end"`` and are left as-is.
+    """
+    result = []
+    for seg in segments:
+        d = seg["dir"]
+        if isinstance(d, str):
+            d_lower = d.lower()
+            if d_lower == "horizontal":
+                d = Direction.HORIZONTAL
+            elif d_lower == "vertical":
+                d = Direction.VERTICAL
+            else:
+                raise ValueError(
+                    f"Unknown direction string {d!r}; expected 'horizontal' or 'vertical'"
+                )
+        # Coerce start/end to plain tuples so they are always indexable
+        start = tuple(seg["start"])
+        end   = tuple(seg["end"])
+        result.append({"start": start, "end": end, "dir": d})
+    return result
+
+
 class OrthoEngine:
     """
     Pure game-logic engine for ORTHO.
@@ -70,6 +99,8 @@ class OrthoEngine:
         self,
         reward_config: Optional[Dict[str, float]] = None,
         path_segments=None,
+        ball_start: Optional[Tuple[int, int]] = None,
+        goal: Optional[Tuple[int, int]] = None,
         ball_speed: int = BALL_SPEED,
     ):
         self.ball_speed = ball_speed
@@ -79,9 +110,24 @@ class OrthoEngine:
         if reward_config:
             self.rewards.update(reward_config)
 
-        # Path definition
-        self.path_segments = path_segments if path_segments is not None else _simple_maze()
-        self.goal_pos: Tuple[int, int] = self.path_segments[-1]["end"]
+        # Path definition — normalise direction values (string → enum)
+        raw_segments = path_segments if path_segments is not None else _simple_maze()
+        self.path_segments = _normalize_segments(raw_segments)
+
+        # Ball start: explicit override > first segment start
+        if ball_start is not None:
+            self._ball_start: Tuple[float, float] = (float(ball_start[0]), float(ball_start[1]))
+        else:
+            self._ball_start = (
+                float(self.path_segments[0]["start"][0]),
+                float(self.path_segments[0]["start"][1]),
+            )
+
+        # Goal: explicit override > last segment end
+        if goal is not None:
+            self.goal_pos: Tuple[int, int] = tuple(goal)
+        else:
+            self.goal_pos = self.path_segments[-1]["end"]
 
         # Global exploration tracking (persists across episodes)
         self._visited_cells_global: set = set()
@@ -102,9 +148,7 @@ class OrthoEngine:
 
     def reset(self) -> Dict[str, Any]:
         """Start a new episode and return the initial state."""
-        start = self.path_segments[0]["start"]
-        self.ball_x = float(start[0])
-        self.ball_y = float(start[1])
+        self.ball_x, self.ball_y = self._ball_start
         self.current_segment = 0
         self.steps = 0
         self.episode += 1
@@ -152,14 +196,12 @@ class OrthoEngine:
         new_y = self.ball_y + dy * self.ball_speed
 
         # ── Collision / path check ────────────────────────────────────────────
-        on_path_before = self.is_on_path(self.ball_x, self.ball_y)
-
         if self.is_on_path(new_x, new_y):
             self.ball_x = new_x
             self.ball_y = new_y
             on_path = True
         else:
-            # Ball fell off path
+            # Ball fell off path — keep current position for state reporting
             on_path = False
             self.game_over = True
 
@@ -342,6 +384,15 @@ class OrthoEngine:
             # Relative displacement from path centre (useful for agents)
             "dx_from_center":    self.ball_x - pcx,
             "dy_from_center":    self.ball_y - pcy,
+            # Full path for renderer (serialised so no enum leaks out)
+            "path_segments":     [
+                {
+                    "start": seg_["start"],
+                    "end":   seg_["end"],
+                    "dir":   seg_["dir"],   # Direction enum — renderer can handle
+                }
+                for seg_ in self.path_segments
+            ],
         }
 
     def _build_info(self, success: bool) -> Dict[str, Any]:
